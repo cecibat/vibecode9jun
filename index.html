@@ -1,0 +1,713 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Cecilia Battinelli</title>
+  <meta name="description" content="Tech Lead & AI Learning Owner. Fintech and medtech leader based in Copenhagen, driving AI innovation in regulated industries." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" />
+
+  <style>
+    /* ── Tokens ─────────────────────────────────────────── */
+    :root {
+      --bg:          #F8F7F4;
+      --bg-alt:      #EEECEA;
+      --ink:         #1A1A1A;
+      --ink-soft:    #5A5750;
+      --accent:      #3E5F76;
+      --accent-lt:   #D4E3EC;
+      --rule:        #D6D3CC;
+      --serif:       'DM Serif Display', Georgia, serif;
+      --sans:        'Inter', system-ui, sans-serif;
+      --max:         1040px;
+      --pad-x:       clamp(1.25rem, 5vw, 3rem);
+    }
+
+    /* ── Reset ──────────────────────────────────────────── */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: var(--sans);
+      background: var(--bg);
+      color: var(--ink);
+      font-size: 1rem;
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+    }
+    a { color: inherit; text-decoration: none; }
+    ul { list-style: none; }
+
+    /* ── Nav ────────────────────────────────────────────── */
+    nav {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: var(--bg);
+      border-bottom: 1px solid var(--rule);
+      padding: 0 var(--pad-x);
+    }
+    .nav-inner {
+      max-width: var(--max);
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 56px;
+      gap: 1rem;
+    }
+    .nav-name {
+      font-family: var(--serif);
+      font-size: 1.05rem;
+      letter-spacing: 0.01em;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 0.25rem;
+      flex-wrap: wrap;
+    }
+    .nav-links a {
+      font-size: 0.8125rem;
+      font-weight: 500;
+      color: var(--ink-soft);
+      padding: 0.3rem 0.6rem;
+      border-radius: 4px;
+      transition: color 0.15s, background 0.15s;
+      letter-spacing: 0.02em;
+    }
+    .nav-links a:hover { color: var(--ink); background: var(--bg-alt); }
+    .nav-cta {
+      font-size: 0.8125rem;
+      font-weight: 600;
+      color: var(--accent) !important;
+      border: 1.5px solid var(--accent);
+      border-radius: 4px;
+      padding: 0.3rem 0.75rem !important;
+      transition: background 0.15s, color 0.15s !important;
+      background: transparent;
+      white-space: nowrap;
+    }
+    .nav-cta:hover { background: var(--accent) !important; color: #fff !important; }
+
+    /* ── Hero ───────────────────────────────────────────── */
+    .hero {
+      max-width: var(--max);
+      margin: 0 auto;
+      padding: clamp(3rem, 8vw, 6rem) var(--pad-x) clamp(2.5rem, 6vw, 4.5rem);
+    }
+    .hero-eyebrow {
+      font-size: 0.8125rem;
+      font-weight: 500;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 1.25rem;
+    }
+    .hero-name {
+      font-family: var(--serif);
+      font-size: clamp(2.75rem, 7vw, 5rem);
+      line-height: 1.05;
+      margin-bottom: 1.75rem;
+      font-weight: 400;
+    }
+    .hero-name em {
+      font-style: italic;
+      color: var(--accent);
+    }
+    .hero-bio {
+      font-size: clamp(1rem, 2vw, 1.125rem);
+      color: var(--ink-soft);
+      max-width: 680px;
+      line-height: 1.75;
+      margin-bottom: 2rem;
+    }
+    .hero-bio strong { color: var(--ink); font-weight: 600; }
+
+    /* Credential strip */
+    .cred-strip {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem 1.5rem;
+      padding-top: 1.5rem;
+      border-top: 1px solid var(--rule);
+    }
+    .cred-item {
+      font-size: 0.8125rem;
+      color: var(--ink-soft);
+      line-height: 1.4;
+    }
+    .cred-item strong { color: var(--ink); font-weight: 600; display: block; }
+
+    /* ── At a glance ────────────────────────────────────── */
+    .glance {
+      background: var(--bg-alt);
+      border-top: 1px solid var(--rule);
+      border-bottom: 1px solid var(--rule);
+      padding: clamp(2.5rem, 5vw, 4rem) var(--pad-x);
+    }
+    .glance-inner {
+      max-width: var(--max);
+      margin: 0 auto;
+    }
+    .glance-label {
+      font-size: 0.75rem;
+      font-weight: 600;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--ink-soft);
+      margin-bottom: 1.75rem;
+    }
+    .glance-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 1.5rem;
+    }
+    .glance-card {
+      background: var(--bg);
+      border: 1px solid var(--rule);
+      border-radius: 8px;
+      padding: 1.5rem;
+    }
+    .glance-icon {
+      font-size: 1.5rem;
+      margin-bottom: 0.75rem;
+      display: block;
+    }
+    .glance-card h3 {
+      font-family: var(--sans);
+      font-size: 0.75rem;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 0.625rem;
+    }
+    .glance-card ul { list-style: none; }
+    .glance-card li {
+      font-size: 0.875rem;
+      color: var(--ink-soft);
+      line-height: 1.55;
+      padding: 0.2rem 0;
+    }
+    .glance-card li::before {
+      content: '–';
+      color: var(--accent);
+      margin-right: 0.4rem;
+      font-weight: 600;
+    }
+
+    /* ── Sections ───────────────────────────────────────── */
+    section {
+      max-width: var(--max);
+      margin: 0 auto;
+      padding: clamp(3rem, 6vw, 5rem) var(--pad-x);
+    }
+    .section-header {
+      display: flex;
+      align-items: baseline;
+      gap: 1rem;
+      margin-bottom: 2.75rem;
+      padding-bottom: 1rem;
+      border-bottom: 1px solid var(--rule);
+    }
+    .section-num {
+      font-family: var(--serif);
+      font-size: 0.875rem;
+      font-style: italic;
+      color: var(--accent);
+      opacity: 0.7;
+      min-width: 2rem;
+    }
+    .section-title {
+      font-family: var(--serif);
+      font-size: clamp(1.5rem, 3.5vw, 2.25rem);
+      font-weight: 400;
+    }
+
+    /* ── Experience timeline ────────────────────────────── */
+    .timeline { display: flex; flex-direction: column; gap: 0; }
+    .timeline-item {
+      display: grid;
+      grid-template-columns: 160px 1fr;
+      gap: 0 2rem;
+      padding: 2rem 0;
+      border-bottom: 1px solid var(--rule);
+    }
+    .timeline-item:last-child { border-bottom: none; }
+    .timeline-meta {
+      padding-top: 0.2rem;
+    }
+    .timeline-dates {
+      font-size: 0.8125rem;
+      font-weight: 500;
+      color: var(--accent);
+      display: block;
+      margin-bottom: 0.25rem;
+    }
+    .timeline-location {
+      font-size: 0.75rem;
+      color: var(--ink-soft);
+    }
+    .timeline-role {
+      font-family: var(--serif);
+      font-size: 1.25rem;
+      font-weight: 400;
+      margin-bottom: 0.2rem;
+    }
+    .timeline-company {
+      font-size: 0.875rem;
+      font-weight: 600;
+      color: var(--accent);
+      margin-bottom: 0.75rem;
+      letter-spacing: 0.02em;
+    }
+    .timeline-body {
+      font-size: 0.9rem;
+      color: var(--ink-soft);
+      margin-bottom: 0.75rem;
+      line-height: 1.7;
+    }
+    .timeline-bullets { list-style: none; margin-bottom: 0.75rem; }
+    .timeline-bullets li {
+      font-size: 0.875rem;
+      color: var(--ink-soft);
+      padding: 0.2rem 0 0.2rem 1rem;
+      position: relative;
+      line-height: 1.55;
+    }
+    .timeline-bullets li::before {
+      content: '–';
+      position: absolute;
+      left: 0;
+      color: var(--accent);
+      font-weight: 700;
+    }
+    .timeline-bullets li strong { color: var(--ink); font-weight: 600; }
+    .tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.4rem;
+      margin-top: 0.75rem;
+    }
+    .tag {
+      font-size: 0.75rem;
+      font-weight: 500;
+      background: var(--accent-lt);
+      color: var(--accent);
+      padding: 0.2rem 0.6rem;
+      border-radius: 3px;
+      letter-spacing: 0.03em;
+    }
+
+    /* ── Impact ─────────────────────────────────────────── */
+    .impact-section {
+      background: var(--bg-alt);
+      border-top: 1px solid var(--rule);
+      border-bottom: 1px solid var(--rule);
+      padding: clamp(3rem, 6vw, 5rem) var(--pad-x);
+    }
+    .impact-inner { max-width: var(--max); margin: 0 auto; }
+    .impact-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 1.25rem;
+      margin-top: 2.75rem;
+    }
+    .impact-card {
+      background: var(--bg);
+      border: 1px solid var(--rule);
+      border-radius: 8px;
+      padding: 1.5rem;
+    }
+    .impact-type {
+      font-size: 0.7rem;
+      font-weight: 600;
+      letter-spacing: 0.13em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 0.5rem;
+    }
+    .impact-card h3 {
+      font-family: var(--serif);
+      font-size: 1.05rem;
+      font-weight: 400;
+      margin-bottom: 0.4rem;
+      line-height: 1.35;
+    }
+    .impact-card p {
+      font-size: 0.8125rem;
+      color: var(--ink-soft);
+      line-height: 1.55;
+    }
+
+    /* ── Skills ─────────────────────────────────────────── */
+    .skills-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 1.5rem;
+    }
+    .skill-group h3 {
+      font-size: 0.75rem;
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 0.75rem;
+      padding-bottom: 0.5rem;
+      border-bottom: 1px solid var(--rule);
+    }
+    .skill-group p {
+      font-size: 0.9rem;
+      color: var(--ink-soft);
+      line-height: 1.75;
+    }
+
+    /* ── Contact ────────────────────────────────────────── */
+    .contact-section {
+      background: var(--bg-alt);
+      border-top: 1px solid var(--rule);
+      padding: clamp(3rem, 6vw, 5rem) var(--pad-x);
+    }
+    .contact-inner { max-width: var(--max); margin: 0 auto; }
+    .contact-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1rem;
+      margin-top: 2.5rem;
+    }
+    .contact-link {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      font-size: 0.9rem;
+      font-weight: 500;
+      color: var(--ink-soft);
+      border: 1px solid var(--rule);
+      background: var(--bg);
+      padding: 0.6rem 1.1rem;
+      border-radius: 6px;
+      transition: border-color 0.15s, color 0.15s;
+    }
+    .contact-link:hover { border-color: var(--accent); color: var(--accent); }
+    .contact-link svg { flex-shrink: 0; }
+
+    /* ── Footer ─────────────────────────────────────────── */
+    footer {
+      text-align: center;
+      padding: 2rem var(--pad-x);
+      font-size: 0.75rem;
+      color: var(--ink-soft);
+      border-top: 1px solid var(--rule);
+    }
+
+    /* ── Mobile ─────────────────────────────────────────── */
+    @media (max-width: 680px) {
+      .timeline-item {
+        grid-template-columns: 1fr;
+        gap: 0.25rem;
+      }
+      .timeline-meta { display: flex; gap: 0.75rem; align-items: baseline; }
+      .nav-links .hide-sm { display: none; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ── Navigation ──────────────────────────────────── -->
+  <nav>
+    <div class="nav-inner">
+      <a class="nav-name" href="#about">Cecilia Battinelli</a>
+      <ul class="nav-links">
+        <li><a href="#about" class="hide-sm">About</a></li>
+        <li><a href="#experience" class="hide-sm">Experience</a></li>
+        <li><a href="#impact">Impact</a></li>
+        <li><a href="#skills" class="hide-sm">Skills</a></li>
+        <li><a href="#contact">Contact</a></li>
+        <li><a href="https://calendar.app.google/FfLGndtsc7vuV6Bx6" class="nav-cta" target="_blank" rel="noopener">Book a call →</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <!-- ── Hero ────────────────────────────────────────── -->
+  <div id="about">
+    <div class="hero">
+      <p class="hero-eyebrow">Tech Lead · AI Learning Owner · Copenhagen</p>
+      <h1 class="hero-name">Cecilia <em>Battinelli</em></h1>
+      <p class="hero-bio">
+        Seasoned tech leader with <strong>7+ years in fintech and medtech</strong>, driving AI innovation in regulated industries to deliver measurable business impact. At SimCorp, I shape the company's AI journey by leading initiatives including a <strong>company-wide AI Hackathon with Microsoft (700+ people)</strong>, while as Tech Lead I drive engineering excellence, pricing algorithm development, and cross-team delivery. Earlier in my career, my contributions in mathematical optimization for radiation therapy led to <strong>patents and scientific publications</strong>. I speak publicly on AI and career augmentation, advocate for women in tech through panels, masterclasses, and mentoring, and build practical, responsible solutions that translate technical potential into real business value.
+      </p>
+
+      <div class="cred-strip">
+        <div class="cred-item">
+          <strong>MSc Applied &amp; Computational Mathematics</strong>
+          KTH Royal Institute of Technology, Stockholm
+        </div>
+        <div class="cred-item">
+          <strong>BSc Industrial &amp; Management Engineering</strong>
+          Sapienza Università di Roma
+        </div>
+        <div class="cred-item">
+          <strong>Certified Scrum Master</strong>
+          Scrum Alliance · ID 001215121
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── At a Glance ──────────────────────────────────── -->
+  <div class="glance">
+    <div class="glance-inner">
+      <p class="glance-label">At a glance</p>
+      <div class="glance-grid">
+
+        <div class="glance-card">
+          <span class="glance-icon">🏆</span>
+          <h3>Recognition</h3>
+          <ul>
+            <li>Developer of the Year 2024 — Nordic Women in Tech Awards</li>
+            <li>Excellent Master Thesis — Stockholm Mathematics Centre</li>
+          </ul>
+        </div>
+
+        <div class="glance-card">
+          <span class="glance-icon">🔬</span>
+          <h3>Research &amp; IP</h3>
+          <ul>
+            <li>Inventor — 1 granted patent, 1 pending</li>
+            <li>Author — 3+ peer-reviewed research publications</li>
+            <li>Presenter at ASTRO, ESTRO, PTCOG</li>
+          </ul>
+        </div>
+
+        <div class="glance-card">
+          <span class="glance-icon">🤖</span>
+          <h3>AI Leadership</h3>
+          <ul>
+            <li>Led AI Hackathon with Microsoft — 700+ participants, 80% engagement</li>
+            <li>AI/ML initiatives improved department efficiency by 30%</li>
+            <li>GitHub Copilot adoption sessions driving 50%+ licence growth</li>
+          </ul>
+        </div>
+
+        <div class="glance-card">
+          <span class="glance-icon">👩‍💻</span>
+          <h3>Women in Tech</h3>
+          <ul>
+            <li>Panelist &amp; Masterclass Teacher — TechWomen Copenhagen</li>
+            <li>Panel Facilitator — Nordic Women in Tech Awards</li>
+            <li>Masterclasses and mentoring for women navigating the AI transition</li>
+          </ul>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+  <!-- ── Experience ───────────────────────────────────── -->
+  <section id="experience">
+    <div class="section-header">
+      <span class="section-num">01</span>
+      <h2 class="section-title">Experience</h2>
+    </div>
+
+    <div class="timeline">
+
+      <div class="timeline-item">
+        <div class="timeline-meta">
+          <span class="timeline-dates">2026 – Present</span>
+          <span class="timeline-location">Copenhagen</span>
+        </div>
+        <div>
+          <p class="timeline-role">AI Learning Owner</p>
+          <p class="timeline-company">SimCorp</p>
+          <p class="timeline-body">Contributing to SimCorp's AI learning strategy across a 700-person product division. Running workshops, prototyping AI solutions, and shaping the upskilling roadmap in collaboration with CPO and Directors of AI.</p>
+          <ul class="timeline-bullets">
+            <li>Led company-wide <strong>AI Hackathon with Microsoft</strong> — 80% participation across locations</li>
+            <li>Hands-on <strong>GitHub Copilot</strong> sessions driving 50%+ licence growth</li>
+            <li>Built an AI agent that reduced root cause analysis time by <strong>50%</strong></li>
+            <li>Panel discussions with C-level board on AI strategy</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="timeline-item">
+        <div class="timeline-meta">
+          <span class="timeline-dates">2022 – Present</span>
+          <span class="timeline-location">Copenhagen</span>
+        </div>
+        <div>
+          <p class="timeline-role">Lead Software Engineer &amp; Tech Lead</p>
+          <p class="timeline-company">SimCorp</p>
+          <p class="timeline-body">Technical lead for financial instrument pricing features and cross-team CI/CD processes in a 45+ person department.</p>
+          <ul class="timeline-bullets">
+            <li>Designed and implemented <strong>novel pricing algorithms</strong> via external library API integration</li>
+            <li>Led CI/CD processes across scrum teams, ensuring on-time delivery</li>
+            <li>Technical ambassador for <strong>20+ engineers</strong> on Git practices</li>
+            <li>Guided QA to a <strong>50% reduction in issued defects</strong> over 6 months</li>
+          </ul>
+          <div class="tags">
+            <span class="tag">C++</span><span class="tag">C#</span><span class="tag">Python</span><span class="tag">Agility</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="timeline-item">
+        <div class="timeline-meta">
+          <span class="timeline-dates">2020 – 2021</span>
+          <span class="timeline-location">Stockholm</span>
+        </div>
+        <div>
+          <p class="timeline-role">Product Owner &amp; Scrum Master</p>
+          <p class="timeline-company">RaySearch Laboratories</p>
+          <p class="timeline-body">Managed a scrum team of 6 developing novel mathematical optimization algorithms for proton therapy. Bridged clinical, regulatory, and engineering requirements through to product release.</p>
+          <ul class="timeline-bullets">
+            <li>Led the product journey delivering <strong>proton arc therapy</strong> to clinical release in 2024</li>
+            <li>Aligned stakeholders across clinical, regulatory, and development teams</li>
+          </ul>
+          <div class="tags">
+            <span class="tag">Azure DevOps</span><span class="tag">Scrum</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="timeline-item">
+        <div class="timeline-meta">
+          <span class="timeline-dates">2019 – 2021</span>
+          <span class="timeline-location">Stockholm</span>
+        </div>
+        <div>
+          <p class="timeline-role">Research Engineer</p>
+          <p class="timeline-company">RaySearch Laboratories</p>
+          <p class="timeline-body">Created mathematical optimization algorithms improving radiation therapy outcomes. Presented research internationally and mentored junior engineers.</p>
+          <ul class="timeline-bullets">
+            <li>Inventor of <strong>1 granted and 1 pending patent</strong></li>
+            <li>Author of <strong>3+ peer-reviewed research publications</strong> and conference abstracts</li>
+            <li>Presented at ASTRO, ESTRO, PTCOG</li>
+            <li>Mentored 3 junior employees and thesis students</li>
+          </ul>
+          <div class="tags">
+            <span class="tag">C++</span><span class="tag">C#</span><span class="tag">Python</span><span class="tag">WPF</span>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ── Impact ───────────────────────────────────────── -->
+  <div class="impact-section" id="impact">
+    <div class="impact-inner">
+      <div class="section-header">
+        <span class="section-num">02</span>
+        <h2 class="section-title">Impact</h2>
+      </div>
+      <div class="impact-grid">
+
+        <div class="impact-card">
+          <p class="impact-type">Panel</p>
+          <h3>AI Augmented Careers: Figuring It Out</h3>
+          <p>TechWomen Copenhagen · March 2026</p>
+        </div>
+
+        <div class="impact-card">
+          <p class="impact-type">Panel</p>
+          <h3>"You don't look like a developer" Discussion</h3>
+          <p>Nordic Women in Tech Awards · August 2025</p>
+        </div>
+
+        <div class="impact-card">
+          <p class="impact-type">Masterclass</p>
+          <h3>AI Masterclass: Simple Site to Complex App</h3>
+          <p>TechWomen Copenhagen · June 2026</p>
+        </div>
+
+        <div class="impact-card">
+          <p class="impact-type">Community</p>
+          <h3>AI Upskilling &amp; Hackathon Leadership at SimCorp</h3>
+          <p>Company-wide initiatives · 700+ people · 2024–2025</p>
+        </div>
+
+        <div class="impact-card">
+          <p class="impact-type">Research</p>
+          <h3>International Conference Presentations</h3>
+          <p>Mathematical optimization in radiation therapy — ASTRO, ESTRO, PTCOG · 2019–2021</p>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+  <!-- ── Skills ───────────────────────────────────────── -->
+  <section id="skills">
+    <div class="section-header">
+      <span class="section-num">03</span>
+      <h2 class="section-title">Skills</h2>
+    </div>
+    <div class="skills-grid">
+      <div class="skill-group">
+        <h3>Engineering</h3>
+        <p>C++ · C# · Python · Git<br>CI/CD · REST APIs · WPF</p>
+      </div>
+      <div class="skill-group">
+        <h3>AI &amp; ML</h3>
+        <p>LLM integration · GitHub Copilot<br>Prompt engineering · AI agents</p>
+      </div>
+      <div class="skill-group">
+        <h3>Leadership</h3>
+        <p>Tech Lead · Product Owner<br>Agile · Scrum · Stakeholder mgmt</p>
+      </div>
+      <div class="skill-group">
+        <h3>Mathematics</h3>
+        <p>Optimisation · Numerical methods<br>Algorithm design · Applied maths</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── Contact ──────────────────────────────────────── -->
+  <div class="contact-section" id="contact">
+    <div class="contact-inner">
+      <div class="section-header">
+        <span class="section-num">04</span>
+        <h2 class="section-title">Contact</h2>
+      </div>
+      <div class="contact-links">
+
+        <a class="contact-link" href="https://www.linkedin.com/in/cecilia-battinelli-b65105120/" target="_blank" rel="noopener">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg>
+          LinkedIn
+        </a>
+
+        <a class="contact-link" href="https://github.com/cecibat" target="_blank" rel="noopener">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"/></svg>
+          GitHub
+        </a>
+
+        <a class="contact-link" href="mailto:cecilia.battinelli@gmail.com">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+          cecilia.battinelli@gmail.com
+        </a>
+
+        <a class="contact-link" href="https://calendar.app.google/FfLGndtsc7vuV6Bx6" target="_blank" rel="noopener">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+          Book a call
+        </a>
+
+      </div>
+    </div>
+  </div>
+
+  <!-- ── Footer ───────────────────────────────────────── -->
+  <footer>
+    <p>Cecilia Battinelli · Copenhagen · cecibat.github.io</p>
+  </footer>
+
+</body>
+</html>
